@@ -1,13 +1,16 @@
 import streamlit as st
 import google.generativeai as genai
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 st.set_page_config(page_title="PromptOps", page_icon="⚙️")
 st.title("⚙️ PromptOps")
 st.write("Generative AI Prompt Optimizer + Automation Tool | Prompt Engineering | Gemini API")
 
-api_key = st.text_input("Gemini API Key", type="password")
+api_key = st.sidebar.text_input("Gemini API Key", type="password") or os.getenv("GEMINI_API_KEY")
 if api_key:
-    genai.configure(api_key="AQ.Ab8RN6Jca5YRsaXVUPQydcA2Xpqpzq0ORe2fyR-Y5k82mktdIA")
+    genai.configure(api_key=api_key)
     model = genai.GenerativeModel("gemini-3.5-flash-lite")
 
     workflow = st.selectbox("Select Automation Workflow:",
@@ -44,3 +47,6 @@ if api_key:
                 st.success("✅ PromptOps Automation Completed!")
         else:
             st.warning("Please enter your input!")
+else:
+    st.warning("Please enter your API Key in the sidebar.")
+
